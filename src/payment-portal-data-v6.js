@@ -43,6 +43,7 @@ const api={
  setOutstanding:(id,outstanding)=>rpc('payment_set_outstanding',{p_unit_id:id,p_outstanding:Number(outstanding)}),
  bulkSetOutstanding:rows=>rpc('payment_bulk_set_outstanding',{p_rows:rows}),
  updateUnitContact:(id,m1,m2,m3,email)=>rpc('payment_update_unit_contact',{p_unit_id:id,p_mobile_1:m1||'',p_mobile_2:m2||'',p_mobile_3:m3||'',p_email:email||''}),
+ updateOwnerName:(id,name)=>rpc('payment_update_unit_owner_name',{p_unit_id:id,p_member_name:name}),
  updateFlatStatus:(id,status)=>rpc('payment_update_flat_status',{p_unit_id:id,p_flat_status:status||''}),
  updateWhatsAppStatus:(id,status,sentAt)=>rpc('payment_set_whatsapp_status',{p_unit_id:id,p_status:status,p_sent_at:sentAt||null}),
  claimWhatsAppMessage:(unitId,type,templateKey,transactionId)=>rpc('payment_claim_whatsapp_message',{p_unit_id:unitId,p_message_type:type,p_template_key:templateKey,p_payment_transaction_id:transactionId||null}),
